@@ -38,7 +38,9 @@ with right:
     st.bar_chart(neg[theme_cols].sum().sort_values(ascending=False))
     st.caption("Keyword matching. The product count is inflated because 'app' also matches inside words like 'happy'.")
 
-st.subheader("Read the reviews")
+st.subheader("Does the model agree with the stars?")
+st.write(pd.crosstab(df["Rating"], df["sentiment"]))
+st.caption("Each row is a star rating. A 1-2 star review labelled POSITIVE, or a 4-5 star review labelled NEGATIVE, is a disagreement worth reading.")
 choice = st.selectbox("Filter by theme", ["All"] + theme_cols)
 shown = neg if choice == "All" else neg[neg[choice]]
 st.write(f"{len(shown)} negative reviews")
