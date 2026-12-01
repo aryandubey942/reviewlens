@@ -1,5 +1,2 @@
-# ReviewLens
-
-Upload customer reviews and get sentiment and themes in a dashboard.
-
-**Status:** in development
+Live dashboard : https://reviewlens-nwiyxhasummrk4ns36xqwa.streamlit.app/
+Data: Kaggle dataset harshalhonde/starbucks-reviews-dataset (the CSV itself is not in the repo)
