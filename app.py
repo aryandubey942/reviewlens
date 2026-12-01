@@ -1,0 +1,40 @@
+import pandas as pd
+import streamlit as st
+
+st.set_page_config(page_title="ReviewLens", layout="wide")
+
+
+@st.cache_data
+def load_data():
+    return pd.read_csv("data/processed/reviews_scored.csv")
+
+
+df = load_data()
+base_cols = ["Rating", "Review", "sentiment", "confidence"]
+theme_cols = [c for c in df.columns if c not in base_cols]
+neg = df[df["sentiment"] == "NEGATIVE"]
+
+st.title("ReviewLens")
+st.caption("Sentiment and themes from 705 Starbucks reviews")
+
+c1, c2, c3 = st.columns(3)
+c1.metric("Total reviews", len(df))
+c2.metric("Negative", f"{(df['sentiment'] == 'NEGATIVE').mean():.0%}")
+c3.metric("Average rating", f"{df['Rating'].mean():.2f}")
+
+left, right = st.columns(2)
+
+with left:
+    st.subheader("Sentiment split")
+    st.bar_chart(df["sentiment"].value_counts())
+
+with right:
+    st.subheader("What negative reviews talk about")
+    st.bar_chart(neg[theme_cols].sum().sort_values(ascending=False))
+    st.caption("Keyword matching. The product count is inflated because 'app' also matches inside words like 'happy'.")
+
+st.subheader("Read the reviews")
+choice = st.selectbox("Filter by theme", ["All"] + theme_cols)
+shown = neg if choice == "All" else neg[neg[choice]]
+st.write(f"{len(shown)} negative reviews")
+st.dataframe(shown[["Rating", "Review", "confidence"]], use_container_width=True)
