@@ -33,9 +33,15 @@ with left:
     st.subheader("Sentiment split")
     st.bar_chart(df["sentiment"].value_counts())
 
+pos = df[df["sentiment"] == "POSITIVE"]
+
 with right:
-    st.subheader("What negative reviews talk about")
-    st.bar_chart(neg[theme_cols].sum().sort_values(ascending=False))
+    st.subheader("What reviews talk about")
+    compare = pd.DataFrame({
+        "Negative": neg[theme_cols].sum(),
+        "Positive": pos[theme_cols].sum(),
+    })
+    st.bar_chart(compare)
     st.caption("Keyword matching. The product count is inflated because 'app' also matches inside words like 'happy'.")
 
 st.subheader("Does the model agree with the stars?")
