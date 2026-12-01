@@ -12,10 +12,15 @@ def load_data():
 df = load_data()
 base_cols = ["Rating", "Review", "sentiment", "confidence"]
 theme_cols = [c for c in df.columns if c not in base_cols]
+
+st.sidebar.header("Filters")
+low, high = st.sidebar.slider("Star rating", 1, 5, (1, 5))
+df = df[(df["Rating"] >= low) & (df["Rating"] <= high)]
+
 neg = df[df["sentiment"] == "NEGATIVE"]
 
 st.title("ReviewLens")
-st.caption("Sentiment and themes from 705 Starbucks reviews")
+st.caption(f"Sentiment and themes from {len(df)} Starbucks reviews (filtered by star rating in the sidebar)")
 
 c1, c2, c3 = st.columns(3)
 c1.metric("Total reviews", len(df))
