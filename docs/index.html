@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tell us about your visit</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: "Comic Neue", "Comic Sans MS", "Segoe Print", system-ui, sans-serif; background: #e9d9c3;
+         color: #33221a; min-height: 100vh; display: flex; justify-content: center; padding: 10px; }
+  .frame { position: relative; width: 100%; max-width: 430px; min-height: 680px; display: flex; padding: 68px 46px 62px;
+           background: #f4e9d8; box-shadow: inset 0 0 0 5px #ffc43d; border: 3px solid #33221a; border-radius: 18px 24px 16px 22px; }
+  main { flex: 1; min-width: 0; background: #fffaf2; border: 3px solid #33221a; border-radius: 22px 16px 24px 18px;
+         padding: 16px 12px; text-align: center; display: flex; flex-direction: column; justify-content: center; }
+  svg { fill: none; stroke: #33221a; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .fill { fill: #d9a66c; }
+  .strip, .side { position: absolute; overflow: hidden; display: flex; flex-wrap: wrap; align-content: flex-start; }
+  .strip { left: 8px; right: 8px; height: 76px; justify-content: space-between; row-gap: 4px; }
+  .top { top: 8px; } .bottom { bottom: 8px; }
+  .side { top: 88px; bottom: 88px; width: 36px; flex-direction: column; flex-wrap: nowrap; gap: 8px; }
+  .left { left: 6px; } .right { right: 6px; }
+  .strip svg, .side svg { width: 36px; height: 36px; flex: none; }
+  .scene { width: 100%; max-width: 240px; margin: 0 auto; }
+  h1 { font-size: 24px; margin-top: 8px; color: #e4572e; }
+  fieldset { min-width: 0; border: 2.5px solid #33221a; border-radius: 14px; margin-top: 12px; padding: 4px 0; background: #fff1c7;
+             display: flex; flex-direction: row-reverse; justify-content: center; }
+  legend { position: absolute; left: -9999px; }
+  fieldset input { position: absolute; opacity: 0; }
+  fieldset label { font-size: min(38px, 8vw); line-height: 1.1; padding: 0 2px; color: #dccab2; cursor: pointer; }
+  fieldset input:checked ~ label { color: #e09b12; }
+  fieldset input:focus-visible + label { outline: 2px dashed #33221a; }
+  #mood { min-height: 22px; font-size: 14px; margin: 4px 0 8px; }
+  textarea { width: 100%; min-height: 150px; border: 2.5px solid #33221a; border-radius: 14px; padding: 0 12px;
+             font: inherit; font-size: 16px; line-height: 30px; color: inherit; resize: vertical;
+             background: repeating-linear-gradient(#fff 0 29px, #d8c6ac 29px 30px); background-attachment: local; }
+  button { width: 100%; margin-top: 14px; padding: 13px; border: 2.5px solid #33221a; border-radius: 14px 18px 12px 16px;
+           background: #e4572e; color: #fff; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer;
+           box-shadow: 3px 4px 0 #33221a; }
+  button:disabled { opacity: .6; }
+  #error { color: #a32d1d; margin-top: 10px; min-height: 20px; font-size: 14px; }
+  .small { font-size: 12px; }
+  #thanks p { margin-top: 8px; }
+  [hidden] { display: none; }
+  body { background: #2b1b12; }
+  .frame { padding: 92px 46px; min-height: 760px; background: #f4e9d8; box-shadow: none; }
+  main { background: #4a3022; color: #fbf4e8; }
+  main .scene { stroke: #fbf4e8; }
+  h1 { color: #fbf4e8; }
+  fieldset { background: #fbf4e8; }
+  textarea { color: #33221a; }
+  button { background: #fbf4e8; color: #33221a; box-shadow: 3px 4px 0 #1d110b; }
+  #error { color: #ffc9bd; }
+</style>
+</head>
+<body>
+<div class="frame">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="table" viewBox="0 0 40 40"><ellipse cx="20" cy="12" rx="16" ry="7"/><path d="M20 19v13M11 37l9-6 9 6"/></symbol><symbol id="chair" viewBox="0 0 40 40"><path d="M11 4v32M11 21h18v15M11 9h6"/></symbol><symbol id="cup" viewBox="0 0 40 40"><path d="M8 16h20v9q0 10-10 10T8 25zM28 19q9 1 0 10M14 11q-4-4 0-8M22 11q-4-4 0-8"/></symbol><symbol id="donut" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><circle cx="20" cy="20" r="5"/><path d="M11 14l3 2M26 10l-1 4M30 24l-4 1M15 29l2-3"/></symbol><symbol id="bean" viewBox="0 0 40 40"><ellipse cx="20" cy="20" rx="10" ry="15" transform="rotate(30 20 20)"/><path d="M27 8c-13 8 2 16-13 25"/></symbol><symbol id="heart" viewBox="0 0 40 40"><path d="M20 33C-2 19 9 3 20 15 31 3 42 19 20 33z"/></symbol><symbol id="plant" viewBox="0 0 40 40"><path d="M20 24V10M20 18C8 18 7 7 8 6c8 0 13 4 12 12zM20 14c0-9 6-11 12-11 0 8-5 12-12 11M12 24h16l-3 13H15z"/></symbol><symbol id="cake" viewBox="0 0 40 40"><path d="M7 20h26v15H7zM7 25q4 6 7 0 3 6 6 0 3 6 6 0 3 6 7 0"/><path d="M20 20v-9M20 3q4 5 0 7-4-2 0-7"/></symbol><symbol id="phone" viewBox="0 0 40 40"><rect x="11" y="3" width="18" height="34" rx="4"/><path d="M17 7h6M11 29h18"/><circle cx="20" cy="33" r="1"/></symbol><symbol id="star" viewBox="0 0 40 40"><path d="M20 4l4 11h12l-10 7 4 12-10-7-10 7 4-12L4 15h12z"/></symbol><symbol id="plug" viewBox="0 0 40 40"><rect x="12" y="4" width="14" height="10" rx="3"/><path d="M15 4V1M23 4V1M19 14c-12 8 12 10 0 18v6"/></symbol><symbol id="buddy" viewBox="0 0 40 40"><path d="M7 36V20C7 0 33 0 33 20v16l-6-4-7 4-7-4z"/><circle cx="15" cy="17" r="2"/><circle cx="25" cy="17" r="2"/><path d="M15 23q5 5 10 0"/></symbol><symbol id="croissant" viewBox="0 0 40 40"><path d="M3 29C6 5 34 5 37 29l-8-3c-3-9-15-9-18 0zM14 12l2 9M26 12l-2 9"/></symbol><symbol id="glass" viewBox="0 0 40 40"><path d="M11 13h18l-3 24H14zM12 22h16M21 13l4-10h7"/></symbol><symbol id="pot" viewBox="0 0 40 40"><path d="M11 15h17l2 20H9zM28 18q10 2 1 12M11 18L3 12M15 15q4-7 9 0"/></symbol></svg>
+<div class="strip top" aria-hidden="true"><svg viewBox="0 0 40 40" style="transform:rotate(-12deg)"><use href="#table"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(8deg)"><use href="#bean"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-5deg)"><use href="#phone"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(14deg)"><use href="#croissant"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-9deg)"><use href="#chair"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(4deg)"><use href="#heart"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(11deg)"><use href="#star"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-12deg)"><use href="#glass"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(8deg)"><use href="#cup"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-5deg)"><use href="#plant"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(14deg)"><use href="#plug"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-9deg)"><use href="#pot"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(4deg)"><use href="#donut"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(11deg)"><use href="#cake"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-12deg)"><use href="#buddy"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(8deg)"><use href="#table"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-5deg)"><use href="#bean"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(14deg)"><use href="#phone"/></svg></div>
+<div class="strip bottom" aria-hidden="true"><svg viewBox="0 0 40 40" style="transform:rotate(4deg)"><use href="#heart"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(11deg)"><use href="#star"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-12deg)"><use href="#glass"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(8deg)"><use href="#cup"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-5deg)"><use href="#plant"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(14deg)"><use href="#plug"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-9deg)"><use href="#pot"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(4deg)"><use href="#donut"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(11deg)"><use href="#cake"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-12deg)"><use href="#buddy"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(8deg)"><use href="#table"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-5deg)"><use href="#bean"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(14deg)"><use href="#phone"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-9deg)"><use href="#croissant"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(4deg)"><use href="#chair"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(11deg)"><use href="#heart"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-12deg)"><use href="#star"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(8deg)"><use href="#glass"/></svg></div>
+<div class="side left" aria-hidden="true"><svg viewBox="0 0 40 40" style="transform:rotate(-5deg)"><use href="#cup"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(14deg)"><use href="#plant"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-9deg)"><use href="#plug"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(4deg)"><use href="#pot"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(11deg)"><use href="#donut"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-12deg)"><use href="#cake"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(8deg)"><use href="#buddy"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-5deg)"><use href="#table"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(14deg)"><use href="#bean"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-9deg)"><use href="#phone"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(4deg)"><use href="#croissant"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(11deg)"><use href="#chair"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-12deg)"><use href="#heart"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(8deg)"><use href="#star"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-5deg)"><use href="#glass"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(14deg)"><use href="#cup"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-9deg)"><use href="#plant"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(4deg)"><use href="#plug"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(11deg)"><use href="#pot"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-12deg)"><use href="#donut"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(8deg)"><use href="#cake"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-5deg)"><use href="#buddy"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(14deg)"><use href="#table"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-9deg)"><use href="#bean"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(4deg)"><use href="#phone"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(11deg)"><use href="#croissant"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-12deg)"><use href="#chair"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(8deg)"><use href="#heart"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-5deg)"><use href="#star"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(14deg)"><use href="#glass"/></svg></div>
+<div class="side right" aria-hidden="true"><svg viewBox="0 0 40 40" style="transform:rotate(-5deg)"><use href="#star"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(14deg)"><use href="#glass"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-9deg)"><use href="#cup"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(4deg)"><use href="#plant"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(11deg)"><use href="#plug"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-12deg)"><use href="#pot"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(8deg)"><use href="#donut"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-5deg)"><use href="#cake"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(14deg)"><use href="#buddy"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-9deg)"><use href="#table"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(4deg)"><use href="#bean"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(11deg)"><use href="#phone"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-12deg)"><use href="#croissant"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(8deg)"><use href="#chair"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-5deg)"><use href="#heart"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(14deg)"><use href="#star"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-9deg)"><use href="#glass"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(4deg)"><use href="#cup"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(11deg)"><use href="#plant"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-12deg)"><use href="#plug"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(8deg)"><use href="#pot"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-5deg)"><use href="#donut"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(14deg)"><use href="#cake"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-9deg)"><use href="#buddy"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(4deg)"><use href="#table"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(11deg)"><use href="#bean"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-12deg)"><use href="#phone"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(8deg)"><use href="#croissant"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(-5deg)"><use href="#chair"/></svg><svg viewBox="0 0 40 40" style="transform:rotate(14deg)"><use href="#heart"/></svg></div>
+<main>
+  <form id="form" novalidate>
+    <svg class="scene" viewBox="0 0 240 150" aria-hidden="true"><rect x="4" y="4" width="232" height="142" rx="22"/><path d="M6 124h228v4q-2 16-20 18H24Q8 144 6 128z"/><path d="M120 4v16"/><path d="M100 36q2-18 20-18t20 18z"/><path d="M44 12q-7 0-7 8 0 6 7 6t7-6q0-8-7-8zM44 26v6"/><path d="M196 12q-7 0-7 8 0 6 7 6t7-6q0-8-7-8zM196 26v6"/><path d="M120 90v24M120 112l-24 26M120 112l24 26"/><ellipse cx="120" cy="76" rx="52" ry="22"/><path d="M26 46h11l9 56h34v11H35z"/><path d="M42 113l-6 26M76 113l4 26"/><path d="M214 46h-11l-9 56h-34v11h45z"/><path d="M198 113l6 26M164 113l-4 26"/><path d="M108 66h22v10q0 10-11 10t-11-10z"/><path d="M130 69q11 2 0 10M114 59q-5-6 0-11M124 59q-5-6 0-11"/><circle cx="88" cy="76" r="8"/><path d="M142 78l20-6v10z"/></svg>
+    <h1 id="name"></h1>
+    <fieldset>
+      <legend>Rating from 1 to 5 stars</legend>
+      <input type="radio" name="r" id="s5" value="5"><label for="s5" title="5 stars">★</label>
+      <input type="radio" name="r" id="s4" value="4"><label for="s4" title="4 stars">★</label>
+      <input type="radio" name="r" id="s3" value="3"><label for="s3" title="3 stars">★</label>
+      <input type="radio" name="r" id="s2" value="2"><label for="s2" title="2 stars">★</label>
+      <input type="radio" name="r" id="s1" value="1"><label for="s1" title="1 stars">★</label>
+    </fieldset>
+    <p id="mood" aria-live="polite">Tap a star</p>
+    <textarea id="review" maxlength="1000" aria-label="Your experience, review or advice" placeholder="Your experience, review or advice..."></textarea>
+    <button id="send">Send feedback</button>
+    <p id="error" role="alert"></p>
+    <p class="small">No name or phone number needed.</p>
+  </form>
+  <div id="thanks" hidden>
+    <svg class="scene" viewBox="0 0 240 150" aria-hidden="true"><rect x="4" y="4" width="232" height="142" rx="22"/><path d="M6 124h228v4q-2 16-20 18H24Q8 144 6 128z"/><path d="M120 4v16"/><path d="M100 36q2-18 20-18t20 18z"/><path d="M44 12q-7 0-7 8 0 6 7 6t7-6q0-8-7-8zM44 26v6"/><path d="M196 12q-7 0-7 8 0 6 7 6t7-6q0-8-7-8zM196 26v6"/><path d="M120 90v24M120 112l-24 26M120 112l24 26"/><ellipse cx="120" cy="76" rx="52" ry="22"/><path d="M26 46h11l9 56h34v11H35z"/><path d="M42 113l-6 26M76 113l4 26"/><path d="M214 46h-11l-9 56h-34v11h45z"/><path d="M198 113l6 26M164 113l-4 26"/><path d="M108 66h22v10q0 10-11 10t-11-10z"/><path d="M130 69q11 2 0 10M114 59q-5-6 0-11M124 59q-5-6 0-11"/><circle cx="88" cy="76" r="8"/><path d="M142 78l20-6v10z"/></svg>
+    <h1>Thank you!</h1>
+    <p>Come back soon. Your table is waiting.</p>
+  </div>
+</main>
+</div>
+<script>
+// Fill these in from your Google Form's pre-filled link.
+const CONFIG = {
+  cafeName: "Our Cafe",
+  formId: "1FAIpQLSdM6b6vbdLdxDVHIaSS0WElnYCgHFsrcWfIJGyvkxHB6EqLyA",
+  ratingField: "entry.1273703559",
+  reviewField: "entry.1080372384"
+};
+
+const $ = id => document.getElementById(id);
+const moods = ["", "Very poor", "Not great", "Okay", "Good", "Loved it!"];
+$("name").textContent = CONFIG.cafeName;
+document.querySelectorAll("input[name=r]").forEach(i => i.onchange = () => $("mood").textContent = moods[i.value]);
+
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  const rating = document.querySelector("input[name=r]:checked");
+  const review = $("review").value.trim();
+  if (!rating || !review) { $("error").textContent = "Please pick a star and write a few words."; return; }
+  if (!CONFIG.formId) { $("error").textContent = "Preview only: the form is not connected yet."; return; }
+  $("error").textContent = "";
+  $("send").disabled = true;
+  const body = new URLSearchParams({ [CONFIG.ratingField]: rating.value, [CONFIG.reviewField]: review });
+  try {
+    // Google does not let the page read the reply, so only network failures can be caught.
+    await fetch(`https://docs.google.com/forms/d/e/${CONFIG.formId}/formResponse`, { method: "POST", mode: "no-cors", body });
+    $("form").hidden = true;
+    $("thanks").hidden = false;
+  } catch {
+    $("error").textContent = "Couldn't send. Check your internet and try again.";
+    $("send").disabled = false;
+  }
+};
+</script>
+</body>
+</html>
