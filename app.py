@@ -11,7 +11,21 @@ BASE_COLS = ["Time", "Rating", "Review", "sentiment", "confidence"]
 
 def load_sample():
     sample = pd.read_csv("data/sample/sample_reviews.csv")
-    return sample.rename(columns={"review": "Review", "rating": "Rating"})
+    sample = sample.rename(columns={"review": "Review", "rating": "Rating"})
+    sample.insert(0, "Time", parse_time(sample.pop("Timestamp")))
+    return sample
+
+
+def parse_time(values):
+    """Read Google's two timestamp styles: the sheet's and the form download's."""
+    text = values.astype(str)
+    sheet = pd.to_datetime(text, format="%d/%m/%Y %H:%M:%S", errors="coerce")
+    download = pd.to_datetime(
+        text.str.replace(r"\s+(GMT|IST).*$", "", regex=True),
+        format="%Y/%m/%d %I:%M:%S %p",
+        errors="coerce",
+    )
+    return sheet.fillna(download)
 
 
 @st.cache_data(ttl=300)
@@ -23,7 +37,7 @@ def load_feedback(url):
     data = data[data["Rating"].between(1, 5)].dropna()
     data["Review"] = data["Review"].astype(str)
     if "Timestamp" in form.columns:  # Google Forms adds this to every response
-        data.insert(0, "Time", form.loc[data.index, "Timestamp"])
+        data.insert(0, "Time", parse_time(form.loc[data.index, "Timestamp"]))
     return data
 
 
@@ -92,7 +106,9 @@ else:
             data["Rating"] = rating
         else:
             st.sidebar.warning("That column is not a 1-5 rating, so it is ignored.")
-    data = data.dropna()
+    if "Timestamp" in cols:
+        data.insert(0, "Time", parse_time(raw["Timestamp"]))
+    data = data.dropna(subset=[c for c in ["Rating", "Review"] if c in data.columns])
     data["Review"] = data["Review"].astype(str)
     if data.empty:
         st.error("No reviews found in the selected column.")
@@ -102,6 +118,32 @@ else:
 
 has_rating = "Rating" in df.columns
 theme_cols = [c for c in df.columns if c not in BASE_COLS]
+
+has_time = "Time" in df.columns and df["Time"].notna().any()
+monthly = None
+if "Time" in df.columns and not has_time:
+    st.sidebar.warning("Dates could not be read. Set the sheet's locale to India.")
+
+if has_time:
+    month = df["Time"].dt.to_period("M")
+    summary = df.assign(Month=month, negative=df["sentiment"] == "NEGATIVE").dropna(subset=["Month"])
+    monthly = summary.groupby("Month").agg(Reviews=("Review", "size"), Negative=("negative", "mean"))
+    if has_rating:
+        monthly["Average rating"] = summary.groupby("Month")["Rating"].mean().round(2)
+    monthly["Negative"] = monthly["Negative"].map("{:.0%}".format)
+    monthly = monthly.sort_index(ascending=False)
+    monthly.index = monthly.index.strftime("%B %Y")
+
+    st.sidebar.header("When")
+    period = st.sidebar.radio("Show reviews from", ["All time", "A month", "A day"])
+    if period == "A month":
+        months = sorted(month.dropna().unique(), reverse=True)
+        picked = st.sidebar.selectbox("Month", months, format_func=lambda m: m.strftime("%B %Y"))
+        df = df[month == picked]
+    elif period == "A day":
+        days = df["Time"].dropna().dt.date
+        day = st.sidebar.date_input("Day", max(days), min_value=min(days), max_value=max(days))
+        df = df[df["Time"].dt.date == day]
 
 if has_rating:
     st.sidebar.header("Filters")
@@ -120,6 +162,10 @@ if source != "sample reviews":
         "Reviews are scored with VADER, a quick rule-based English model. "
         "It is less reliable on long or mixed reviews. Themes are tuned for cafe reviews."
     )
+if monthly is not None:
+    st.subheader("Month by month")
+    st.dataframe(monthly, width="stretch")
+
 if df.empty:
     st.warning("No reviews match this filter.")
     st.stop()
@@ -147,6 +193,7 @@ with right:
     }))
     st.caption("Keyword matching. A review can count under more than one theme.")
 
+time_format = {"Time": st.column_config.DatetimeColumn("Date and time", format="DD MMM YYYY, hh:mm a")}
 columns = [c for c in ["Time", "Rating", "sentiment", "confidence", "Review"] if c in df.columns]
 
 if has_rating:
@@ -159,10 +206,12 @@ if has_rating:
         | ((df["Rating"] >= 4) & (df["sentiment"] == "NEGATIVE"))
     ].sort_values("confidence", ascending=False)
     st.write(f"{len(wrong)} reviews, most confident first (3-star reviews are left out)")
-    st.dataframe(wrong[columns], hide_index=True, width="stretch")
+    st.dataframe(wrong[columns], hide_index=True, width="stretch", column_config=time_format)
 
 st.subheader("Negative reviews by theme")
 choice = st.selectbox("Filter by theme", ["All"] + theme_cols)
 shown = neg if choice == "All" else neg[neg[choice]]
+if has_time:
+    shown = shown.sort_values("Time", ascending=False)
 st.write(f"{len(shown)} negative reviews")
-st.dataframe(shown[columns], hide_index=True, width="stretch")
+st.dataframe(shown[columns], hide_index=True, width="stretch", column_config=time_format)

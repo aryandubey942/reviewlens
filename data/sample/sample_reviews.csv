@@ -1,85 +1,85 @@
-review,rating
-The barista was kind and very helpful.,5
-"Excellent service, I felt welcome.",5
-The staff were cheerful and friendly.,4
-The manager kindly thanked us for visiting.,4
-Our cashier was polite and made me smile.,5
-The barista was rude to me.,1
-"Terrible service, nobody greeted us.",1
-The staff ignored us completely.,2
-The manager was unhelpful and angry.,2
-The cashier was nasty and careless.,1
-"No wait at all, great job!",5
-"I waited only two minutes, very nice.",5
-"The line moved fast, I was happy. No long wait.",4
-"Ready in three minutes, impressive.",4
-"Waiting was easy thanks to the comfy seats, loved it.",5
-The wait was horrible.,1
-"So slow, I was really annoyed.",1
-"A long line and only one person working, awful.",2
-"I waited thirty minutes, very frustrating.",2
-"It took forever, I hate this.",1
-Great price for such a good cup.,5
-The price is fair and I love the deals.,5
-"Low cost and tasty, a real bargain.",4
-"They charge a fair amount, happy with it.",4
-"Not expensive, excellent value.",5
-"Way too expensive, a bad deal.",1
-Totally overpriced and disappointing.,1
-The price is ridiculous and unfair.,2
-"I was charged twice, I am upset.",2
-The cost is awful for such a tiny cup.,1
-The coffee tasted wonderful.,5
-"Rich flavor, I loved it.",5
-It tastes perfect every time.,4
-"Smooth and not bitter, delicious.",4
-The best flavor I have enjoyed.,5
-The coffee was burnt and awful.,1
-So bitter I could not finish it.,1
-"Weak and watered down, disappointing.",2
-The latte was lukewarm and sad.,2
-It tasted horrible.,1
-"My order was perfect, thank you!",5
-"Nothing missing and nothing wrong, great.",5
-"They happily did a remake for free, lovely.",4
-"My order was quick and correct, awesome.",4
-"They never forgot my usual, I love that.",5
-"They got my order wrong again, annoying.",1
-"An item was missing, very bad.",1
-"They forgot my drink, I was angry.",2
-"This is not what I ordered, terrible.",2
-A careless mistake ruined my order.,1
-I love the new mug.,5
-The app is easy and useful.,5
-"Nice merchandise, great gifts.",4
-The reward points are a lovely bonus.,4
-The gift card made a wonderful present.,5
-"The mug broke in a day, very bad.",1
-"The app keeps crashing, I hate it.",1
-"I was refused a refund, unacceptable.",2
-"My gift card failed, so frustrating.",2
-The reward program is a useless scam.,1
-"Clean tables and a spotless bathroom, great.",5
-"The restroom was fresh and clean, nice.",5
-"Not dirty at all, very pleasant.",4
-The bathroom was lovely and tidy.,4
-"No messy corners, beautifully kept.",5
-"The tables were dirty and sticky, gross.",1
-The bathroom was filthy.,1
-"The floor was messy, disgusting.",2
-The restroom smelled awful.,2
-"Unclean cups, horrible.",1
-"Nothing was sold out, great choice.",5
-"They rarely run short and never ran out, excellent.",5
-The pastry was sold out but they offered a nice free one.,4
-"My favourite was not available, yet the swap was delicious.",4
-An item was unavailable but staff helped kindly.,5
-"My drink was sold out again, annoying.",1
-"They ran out of milk, ridiculous.",1
-"Half the menu was unavailable, very disappointing.",2
-"Oat milk is not available, I am unhappy.",2
-"Everything I wanted was out of stock, awful.",1
-It was okay.,3
-"An average cafe, nothing special.",3
-I visited on Tuesday.,3
-The place is near the station.,3
+Timestamp,review,rating
+04/10/2026 13:35:00,The barista was kind and very helpful.,5
+03/11/2026 20:28:00,"Excellent service, I felt welcome.",5
+13/12/2026 13:33:00,The staff were cheerful and friendly.,4
+07/11/2026 16:17:00,The manager kindly thanked us for visiting.,4
+22/12/2026 19:09:00,Our cashier was polite and made me smile.,5
+13/12/2026 18:42:00,The barista was rude to me.,1
+06/12/2026 15:35:00,"Terrible service, nobody greeted us.",1
+20/11/2026 18:50:00,The staff ignored us completely.,2
+06/10/2026 14:08:00,The manager was unhelpful and angry.,2
+23/11/2026 11:01:00,The cashier was nasty and careless.,1
+26/11/2026 11:17:00,"No wait at all, great job!",5
+08/11/2026 16:11:00,"I waited only two minutes, very nice.",5
+16/12/2026 18:08:00,"The line moved fast, I was happy. No long wait.",4
+10/10/2026 10:50:00,"Ready in three minutes, impressive.",4
+18/10/2026 10:01:00,"Waiting was easy thanks to the comfy seats, loved it.",5
+21/12/2026 19:42:00,The wait was horrible.,1
+12/11/2026 18:24:00,"So slow, I was really annoyed.",1
+18/11/2026 19:00:00,"A long line and only one person working, awful.",2
+09/12/2026 18:22:00,"I waited thirty minutes, very frustrating.",2
+06/11/2026 11:07:00,"It took forever, I hate this.",1
+09/11/2026 09:07:00,Great price for such a good cup.,5
+11/12/2026 10:45:00,The price is fair and I love the deals.,5
+20/10/2026 20:46:00,"Low cost and tasty, a real bargain.",4
+30/11/2026 19:09:00,"They charge a fair amount, happy with it.",4
+05/10/2026 12:22:00,"Not expensive, excellent value.",5
+03/11/2026 17:53:00,"Way too expensive, a bad deal.",1
+18/12/2026 13:29:00,Totally overpriced and disappointing.,1
+25/11/2026 19:41:00,The price is ridiculous and unfair.,2
+30/11/2026 15:46:00,"I was charged twice, I am upset.",2
+21/10/2026 20:55:00,The cost is awful for such a tiny cup.,1
+21/12/2026 17:15:00,The coffee tasted wonderful.,5
+18/10/2026 15:26:00,"Rich flavor, I loved it.",5
+11/11/2026 18:14:00,It tastes perfect every time.,4
+06/10/2026 14:47:00,"Smooth and not bitter, delicious.",4
+12/10/2026 14:52:00,The best flavor I have enjoyed.,5
+05/11/2026 17:37:00,The coffee was burnt and awful.,1
+21/12/2026 13:03:00,So bitter I could not finish it.,1
+30/10/2026 14:44:00,"Weak and watered down, disappointing.",2
+13/12/2026 14:59:00,The latte was lukewarm and sad.,2
+09/12/2026 11:13:00,It tasted horrible.,1
+17/11/2026 19:18:00,"My order was perfect, thank you!",5
+04/12/2026 15:35:00,"Nothing missing and nothing wrong, great.",5
+03/12/2026 12:42:00,"They happily did a remake for free, lovely.",4
+04/11/2026 16:21:00,"My order was quick and correct, awesome.",4
+30/11/2026 13:25:00,"They never forgot my usual, I love that.",5
+14/10/2026 20:11:00,"They got my order wrong again, annoying.",1
+28/10/2026 19:48:00,"An item was missing, very bad.",1
+20/10/2026 17:55:00,"They forgot my drink, I was angry.",2
+21/10/2026 19:05:00,"This is not what I ordered, terrible.",2
+16/11/2026 10:39:00,A careless mistake ruined my order.,1
+20/10/2026 09:20:00,I love the new mug.,5
+17/12/2026 09:13:00,The app is easy and useful.,5
+25/10/2026 17:01:00,"Nice merchandise, great gifts.",4
+09/10/2026 17:13:00,The reward points are a lovely bonus.,4
+10/12/2026 12:59:00,The gift card made a wonderful present.,5
+18/11/2026 16:51:00,"The mug broke in a day, very bad.",1
+10/11/2026 15:08:00,"The app keeps crashing, I hate it.",1
+04/10/2026 13:46:00,"I was refused a refund, unacceptable.",2
+23/11/2026 18:53:00,"My gift card failed, so frustrating.",2
+22/11/2026 13:58:00,The reward program is a useless scam.,1
+06/10/2026 19:19:00,"Clean tables and a spotless bathroom, great.",5
+31/10/2026 19:06:00,"The restroom was fresh and clean, nice.",5
+22/11/2026 18:58:00,"Not dirty at all, very pleasant.",4
+15/12/2026 19:47:00,The bathroom was lovely and tidy.,4
+08/11/2026 18:21:00,"No messy corners, beautifully kept.",5
+17/12/2026 20:27:00,"The tables were dirty and sticky, gross.",1
+14/12/2026 10:07:00,The bathroom was filthy.,1
+31/10/2026 09:36:00,"The floor was messy, disgusting.",2
+19/11/2026 09:15:00,The restroom smelled awful.,2
+30/10/2026 19:50:00,"Unclean cups, horrible.",1
+13/11/2026 09:11:00,"Nothing was sold out, great choice.",5
+12/11/2026 16:57:00,"They rarely run short and never ran out, excellent.",5
+30/11/2026 19:40:00,The pastry was sold out but they offered a nice free one.,4
+08/11/2026 16:27:00,"My favourite was not available, yet the swap was delicious.",4
+19/11/2026 16:17:00,An item was unavailable but staff helped kindly.,5
+21/12/2026 11:34:00,"My drink was sold out again, annoying.",1
+09/10/2026 16:00:00,"They ran out of milk, ridiculous.",1
+18/12/2026 09:46:00,"Half the menu was unavailable, very disappointing.",2
+05/10/2026 11:19:00,"Oat milk is not available, I am unhappy.",2
+08/12/2026 18:59:00,"Everything I wanted was out of stock, awful.",1
+10/11/2026 09:20:00,It was okay.,3
+19/12/2026 17:39:00,"An average cafe, nothing special.",3
+25/12/2026 10:05:00,I visited on Tuesday.,3
+18/11/2026 19:30:00,The place is near the station.,3
