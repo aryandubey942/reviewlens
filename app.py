@@ -9,9 +9,9 @@ st.set_page_config(page_title="ReviewLens", layout="wide")
 BASE_COLS = ["Rating", "Review", "sentiment", "confidence"]
 
 
-@st.cache_data(ttl=300)
-def load_data():
-    return pd.read_csv("data/processed/reviews_scored.csv")
+def load_sample():
+    sample = pd.read_csv("data/sample/sample_reviews.csv")
+    return sample.rename(columns={"review": "Review", "rating": "Rating"})
 
 
 def read_upload(file):
@@ -39,8 +39,8 @@ st.sidebar.header("Your data")
 upload = st.sidebar.file_uploader("Upload a CSV of reviews", type="csv")
 
 if upload is None:
-    df = load_data()
-    source = "Starbucks reviews"
+    df = score(load_sample())
+    source = "sample reviews"
 else:
     try:
         raw = read_upload(upload)
@@ -78,6 +78,11 @@ if has_rating:
     df = df[(df["Rating"] >= low) & (df["Rating"] <= high)]
 
 st.title("ReviewLens")
+if upload is None:
+    st.info(
+        "This is sample data (made-up cafe reviews) to show how your results will look. "
+        "Upload your CSV in the sidebar, with a review column and an optional 1-5 rating."
+    )
 st.caption(f"Sentiment and themes from {len(df)} {source}")
 if upload is not None:
     st.info(
