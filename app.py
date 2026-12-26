@@ -32,6 +32,7 @@ def parse_time(values):
 def load_feedback(url):
     """Read Google Form responses published as CSV. Needs Rating and Review columns."""
     form = pd.read_csv(url)
+    form.columns = form.columns.str.strip().str.title()  # tolerate "Rating " or "review"
     data = form[["Rating", "Review"]].copy()
     data["Rating"] = pd.to_numeric(data["Rating"], errors="coerce")
     data = data[data["Rating"].between(1, 5)].dropna()
