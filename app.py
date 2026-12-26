@@ -4,7 +4,7 @@ import streamlit as st
 st.set_page_config(page_title="ReviewLens", layout="wide")
 
 
-@st.cache_data
+@st.cache_data(ttl=300)
 def load_data():
     return pd.read_csv("data/processed/reviews_scored.csv")
 
@@ -42,12 +42,21 @@ with right:
         "Positive": pos[theme_cols].sum(),
     })
     st.bar_chart(compare)
-    st.caption("Keyword matching. The product count is inflated because 'app' also matches inside words like 'happy'.")
+    st.caption("Keyword matching. A review can count under more than one theme.")
 
 st.subheader("Does the model agree with the stars?")
 st.write(pd.crosstab(df["Rating"], df["sentiment"]))
 st.caption("Each row is a star rating. A 1-2 star review labelled POSITIVE, or a 4-5 star review labelled NEGATIVE, is a disagreement worth reading.")
+st.subheader("Where the model and the stars disagree")
+wrong = df[
+    ((df["Rating"] <= 2) & (df["sentiment"] == "POSITIVE"))
+    | ((df["Rating"] >= 4) & (df["sentiment"] == "NEGATIVE"))
+].sort_values("confidence", ascending=False)
+st.write(f"{len(wrong)} reviews, most confident first (3-star reviews are left out)")
+st.dataframe(wrong[["Rating", "sentiment", "confidence", "Review"]], hide_index=True, width="stretch")
+
+st.subheader("Negative reviews by theme")
 choice = st.selectbox("Filter by theme", ["All"] + theme_cols)
 shown = neg if choice == "All" else neg[neg[choice]]
 st.write(f"{len(shown)} negative reviews")
-st.dataframe(shown[["Rating", "Review", "confidence"]], use_container_width=True)
+st.dataframe(shown[["Rating", "Review", "confidence"]], width="stretch")
