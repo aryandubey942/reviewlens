@@ -6,12 +6,32 @@ from src.themes import tag_themes
 
 st.set_page_config(page_title="ReviewLens", layout="wide")
 
-BASE_COLS = ["Rating", "Review", "sentiment", "confidence"]
+BASE_COLS = ["Time", "Rating", "Review", "sentiment", "confidence"]
 
 
 def load_sample():
     sample = pd.read_csv("data/sample/sample_reviews.csv")
     return sample.rename(columns={"review": "Review", "rating": "Rating"})
+
+
+@st.cache_data(ttl=300)
+def load_feedback(url):
+    """Read Google Form responses published as CSV. Needs Rating and Review columns."""
+    form = pd.read_csv(url)
+    data = form[["Rating", "Review"]].copy()
+    data["Rating"] = pd.to_numeric(data["Rating"], errors="coerce")
+    data = data[data["Rating"].between(1, 5)].dropna()
+    data["Review"] = data["Review"].astype(str)
+    if "Timestamp" in form.columns:  # Google Forms adds this to every response
+        data.insert(0, "Time", form.loc[data.index, "Timestamp"])
+    return data
+
+
+def feedback_url():
+    try:
+        return st.secrets.get("FEEDBACK_CSV_URL")
+    except FileNotFoundError:
+        return None
 
 
 def read_upload(file):
@@ -38,7 +58,18 @@ def score(data):
 st.sidebar.header("Your data")
 upload = st.sidebar.file_uploader("Upload a CSV of reviews", type="csv")
 
-if upload is None:
+live = None
+url = feedback_url()
+if upload is None and url:
+    try:
+        live = load_feedback(url)
+    except Exception:  # bad link, network problem or renamed form question
+        st.sidebar.warning("Could not load the feedback form responses, so sample data is shown.")
+
+if upload is None and live is not None and not live.empty:
+    df = score(live)
+    source = "feedback form responses"
+elif upload is None:
     df = score(load_sample())
     source = "sample reviews"
 else:
@@ -78,15 +109,15 @@ if has_rating:
     df = df[(df["Rating"] >= low) & (df["Rating"] <= high)]
 
 st.title("ReviewLens")
-if upload is None:
+if source == "sample reviews":
     st.info(
         "This is sample data (made-up cafe reviews) to show how your results will look. "
         "Upload your CSV in the sidebar, with a review column and an optional 1-5 rating."
     )
 st.caption(f"Sentiment and themes from {len(df)} {source}")
-if upload is not None:
+if source != "sample reviews":
     st.info(
-        "Uploaded files are scored with VADER, a quick rule-based English model. "
+        "Reviews are scored with VADER, a quick rule-based English model. "
         "It is less reliable on long or mixed reviews. Themes are tuned for cafe reviews."
     )
 if df.empty:
@@ -116,7 +147,7 @@ with right:
     }))
     st.caption("Keyword matching. A review can count under more than one theme.")
 
-columns = [c for c in ["Rating", "sentiment", "confidence", "Review"] if c in df.columns]
+columns = [c for c in ["Time", "Rating", "sentiment", "confidence", "Review"] if c in df.columns]
 
 if has_rating:
     st.subheader("Does the model agree with the stars?")
